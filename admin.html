@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bbcflix admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=12" />
+</head>
+<body>
+  <section class="login" id="loginView">
+    <form class="login-card" id="loginForm">
+      <p class="kicker">Admin</p>
+      <h1>bbcflix</h1>
+      <p class="muted">Password is in data/admin-password.txt on this computer.</p>
+      <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">Open panel</button>
+      <p class="error" id="loginError"></p>
+    </form>
+  </section>
+
+  <div class="shell" id="appView" hidden>
+    <aside>
+      <a class="brand" href="admin.html"><span></span>bbcflix</a>
+      <nav>
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="keys">Invite keys</button>
+        <button type="button" class="nav-btn" data-view="people">Members</button>
+        <button type="button" class="nav-btn" data-view="activity">Watching</button>
+        <button type="button" class="nav-btn" data-view="notice">Notice</button>
+        <button type="button" class="nav-btn" data-view="controls">Controls</button>
+      </nav>
+      <button type="button" class="quiet" id="lockPanel">Lock panel</button>
+      <a class="quiet" href="index.html">Back to site</a>
+      <button type="button" class="quiet" id="adminOut">Sign out</button>
+    </aside>
+    <main>
+      <section class="view" id="view-overview">
+        <header class="head">
+          <div><h1>Overview</h1><p>Who is in, who is locked, and what is still unused.</p></div>
+          <button type="button" class="ghost" id="siteLockBtn">Lock site</button>
+        </header>
+        <p class="banner" id="lockBanner" hidden></p>
+        <div class="stats" id="stats"></div>
+        <h2>Online now</h2>
+        <div id="onlineList" class="stack"></div>
+      </section>
+
+      <section class="view" id="view-keys" hidden>
+        <header class="head"><div><h1>Invite keys</h1><p>One key verifies one member. Revoke a key before it is used.</p></div></header>
+        <form class="composer" id="keyForm">
+          <label class="field">Note
+            <input id="keyNote" placeholder="Optional, like a friend's name" maxlength="80" />
+          </label>
+          <div class="composer-row">
+            <div class="segment" id="keyCount">
+              <button type="button" class="on" data-count="1">1 key</button>
+              <button type="button" data-count="5">5 keys</button>
+              <button type="button" data-count="10">10 keys</button>
+            </div>
+            <button type="submit">Generate</button>
+            <button type="button" class="ghost" id="copyUnused">Copy unused</button>
+          </div>
+        </form>
+        <div class="filters" id="keyFilters">
+          <button type="button" class="chip active" data-keys="all">All</button>
+          <button type="button" class="chip" data-keys="open">Unused</button>
+          <button type="button" class="chip" data-keys="used">Used</button>
+          <button type="button" class="chip" data-keys="revoked">Revoked</button>
+        </div>
+        <div id="freshKeys" class="fresh"></div>
+        <div class="card" id="keyTable"></div>
+      </section>
+
+      <section class="view" id="view-people" hidden>
+        <header class="head"><div><h1>Members</h1><p>Lock pauses access. Kick signs them out. Ban removes the invite.</p></div></header>
+        <div class="toolbar">
+          <input id="peopleSearch" placeholder="Search name or key" />
+        </div>
+        <div class="card" id="peopleTable"></div>
+      </section>
+
+      <section class="view" id="view-activity" hidden>
+        <header class="head">
+          <div><h1>Watching</h1><p>Newest plays from verified members.</p></div>
+          <button type="button" class="ghost danger" id="clearActivity">Clear history</button>
+        </header>
+        <div id="activityList" class="stack"></div>
+      </section>
+
+      <section class="view" id="view-notice" hidden>
+        <header class="head"><div><h1>Notice</h1><p>A line on the invite screen, and a banner members see after they sign in.</p></div></header>
+        <article class="setting stack-card">
+          <div class="setting-top">
+            <div>
+              <h2>Site announcement</h2>
+              <p>Shows under the menu. Members can dismiss it until you change the text.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="announceOn" /><span></span></label>
+          </div>
+          <label class="field">Title<input id="announceTitle" maxlength="48" placeholder="Tonight" /></label>
+          <label class="field">Message<textarea id="announceMessage" maxlength="180" rows="3" placeholder="New movies are up. Pick something and press play."></textarea></label>
+          <div class="composer-row">
+            <div class="segment" id="announceTone">
+              <button type="button" class="on" data-tone="note">Note</button>
+              <button type="button" data-tone="alert">Alert</button>
+            </div>
+          </div>
+          <div class="preview" id="announcePreview"><strong>bbcflix</strong><span>Your message shows here.</span></div>
+          <button type="button" id="saveNotice">Save announcement</button>
+        </article>
+        <article class="setting stack-card">
+          <div>
+            <h2>Invite screen</h2>
+            <p>The sentence under the logo before someone enters a key.</p>
+          </div>
+          <label class="field">Line<textarea id="gateMessage" maxlength="140" rows="2" placeholder="Use the key you were given. The first time also sets your name."></textarea></label>
+          <button type="button" id="saveGate">Save invite line</button>
+        </article>
+      </section>
+
+      <section class="view" id="view-controls" hidden>
+        <header class="head"><div><h1>Controls</h1><p>Site-wide lock and the panel lock.</p></div></header>
+        <article class="setting">
+          <div>
+            <h2>Lock the site</h2>
+            <p>Members are stopped at a lock screen. You can still use this panel.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="siteLock" /><span></span></label>
+        </article>
+        <label class="field">Message members see<input id="lockMessage" maxlength="160" placeholder="Back in a bit." /></label>
+        <button type="button" id="saveLock">Save lock message</button>
+        <article class="setting">
+          <div>
+            <h2>Lock this panel</h2>
+            <p>Hides the dashboard until the admin password is entered again. It also locks after 3 minutes of no activity.</p>
+          </div>
+          <button type="button" class="ghost" id="lockPanel2">Lock now</button>
+        </article>
+      </section>
+    </main>
+    <div class="panel-lock" id="panelLock" hidden>
+      <form class="login-card" id="unlockForm">
+        <p class="kicker">Locked</p>
+        <h1>Panel locked</h1>
+        <p class="muted">Enter the admin password to continue.</p>
+        <label>Password<input id="unlockPassword" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Unlock</button>
+        <p class="error" id="unlockError"></p>
+      </form>
+    </div>
+    <div class="pop" id="actionMenu" hidden>
+      <button type="button" data-act="rename">Rename</button>
+      <button type="button" data-act="lock">Lock</button>
+      <button type="button" data-act="kick">Kick</button>
+      <button type="button" data-act="history">History</button>
+      <button type="button" data-act="clear">Clear plays</button>
+      <button type="button" class="danger" data-act="ban">Ban</button>
+    </div>
+  </div>
+  <script src="js/admin.js?v=12"></script>
+</body>
+</html>

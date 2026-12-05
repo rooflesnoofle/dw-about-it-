@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bbcflix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="aurora"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="nav-shell">
+      <a href="#/" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">bbcflix</span>
+      </a>
+      <nav class="nav-links" id="navBrowse">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/movies" data-nav="movies">Movies</a>
+        <a href="#/tv" data-nav="tv">Shows</a>
+        <a href="#/library" data-nav="library">Library</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="signout-btn" id="btnSignOut" hidden>Sign out</button>
+        <button type="button" class="search-launch" id="btnSearch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="site-announce" id="siteAnnounce" hidden>
+    <div class="site-announce-copy">
+      <strong id="announceTitle"></strong>
+      <span id="announceText"></span>
+    </div>
+    <button type="button" id="announceClose" aria-label="Dismiss">×</button>
+  </div>
+
+  <nav class="dock" aria-label="Mobile">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/movies" data-nav="movies">Movies</a>
+    <a href="#/tv" data-nav="tv">Shows</a>
+    <a href="#/library" data-nav="library">Library</a>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel">
+      <div class="search-field-wrap">
+        <input type="search" id="searchInput" placeholder="Search movies &amp; shows…" autocomplete="off" />
+        <button type="button" class="search-close" id="searchClose">Esc</button>
+      </div>
+      <div class="search-hints" id="searchHints"></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main id="app"></main>
+
+  <section class="gate" id="gate">
+    <form class="gate-card" id="gateForm">
+      <p class="gate-kicker">Invite only</p>
+      <h1>bbcflix</h1>
+      <p class="gate-copy">Use the key you were given. The first time also sets your name.</p>
+      <label class="field">
+        <span>Name</span>
+        <input id="gateName" maxlength="24" placeholder="Your name" autocomplete="nickname" required />
+      </label>
+      <label class="field">
+        <span>Invite key</span>
+        <input id="gateKey" placeholder="BBC-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required />
+      </label>
+      <button class="btn primary" type="submit">Enter</button>
+      <p class="gate-error" id="gateError"></p>
+    </form>
+  </section>
+
+  <section class="gate" id="bannedScreen" hidden>
+    <div class="gate-card">
+      <p class="gate-kicker">Access removed</p>
+      <h1 id="bannedTitle">Banned</h1>
+      <p class="gate-copy" id="bannedText">This invite has been banned.</p>
+    </div>
+  </section>
+
+  <script src="js/config.local.js?v=10"></script>
+  <script src="js/storage.js?v=10"></script>
+  <script src="js/tmdb.js?v=10"></script>
+  <script src="js/player.js?v=10"></script>
+  <script src="js/catalog.js?v=10"></script>
+  <script src="js/auth.js?v=12"></script>
+  <script src="js/app.js?v=10"></script>
+</body>
+</html>

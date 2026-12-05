@@ -1,0 +1,93 @@
+{
+  "admin_hash": "46a23dc7091a63d76f3f38fc44947145b6c948618763632f5a599034b34f6f41",
+  "admin_token": "wWzBnN0HgRlCmt7PZmSfYGBdeqbKlDQB",
+  "keys": [
+    {
+      "id": "813ddbb0",
+      "code": "BBC-SDAK-UJ2D-QE3B",
+      "note": "",
+      "created": 1796448135447,
+      "used_by": "64f492c20f9b",
+      "used_at": 1796448140084,
+      "revoked": false
+    },
+    {
+      "id": "f0795e8e",
+      "code": "BBC-ZYQ2-U4B9-F5UU",
+      "note": "",
+      "created": 1796447333191,
+      "used_by": "b9a3d8cb07a5",
+      "used_at": 1796447337238,
+      "revoked": false
+    }
+  ],
+  "users": [
+    {
+      "id": "b9a3d8cb07a5",
+      "name": "d",
+      "key_id": "f0795e8e",
+      "token": "AK2Qatj5rEFO-KUZ2tRw4iXBnFcYcJ7_",
+      "created": 1796447337238,
+      "last_seen": 1796447818143,
+      "banned": false,
+      "watching": null,
+      "history": []
+    },
+    {
+      "id": "64f492c20f9b",
+      "name": "d",
+      "key_id": "813ddbb0",
+      "token": "qA1nWJJa1MQocfhDuOF9noVZpm1QO5fI",
+      "created": 1796448140084,
+      "last_seen": 1796448261322,
+      "banned": false,
+      "locked": false,
+      "watching": {
+        "title": "The Shawshank Redemption",
+        "type": "movie",
+        "mediaId": "tt0111161",
+        "season": null,
+        "episode": null,
+        "poster": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+        "at": 1796448194848,
+        "userId": "64f492c20f9b",
+        "name": "d"
+      },
+      "history": [
+        {
+          "title": "The Shawshank Redemption",
+          "type": "movie",
+          "mediaId": "tt0111161",
+          "season": null,
+          "episode": null,
+          "poster": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+          "at": 1796448194848,
+          "userId": "64f492c20f9b",
+          "name": "d"
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "title": "The Shawshank Redemption",
+      "type": "movie",
+      "mediaId": "tt0111161",
+      "season": null,
+      "episode": null,
+      "poster": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+      "at": 1796448194848,
+      "userId": "64f492c20f9b",
+      "name": "d"
+    }
+  ],
+  "locked": false,
+  "lock_message": "Updating the Site, More coming later.",
+  "announcement": {
+    "on": false,
+    "title": "",
+    "message": "Nigger",
+    "tone": "note"
+  },
+  "gate_message": ""
+}
